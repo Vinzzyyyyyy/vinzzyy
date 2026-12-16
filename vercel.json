@@ -11,14 +11,26 @@
     { "src": "*.svg", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/_gateway.js?endpoint=$1" },
+    {
+      "src": "/api/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+        "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/(.*)",
+      "methods": ["OPTIONS"],
+      "status": 204,
+      "dest": "/api/$1.js"
+    },
+    { "src": "/api/(.*)", "dest": "/api/$1.js" },
 
     { "src": "/", "dest": "/index.html" },
-
     { "src": "/(.*)", "dest": "/$1" },
-
     { "handle": "filesystem" },
-
     { "src": "/.*", "status": 404, "dest": "/404.html" }
   ]
 }
