@@ -4,10 +4,16 @@ import { pathToFileURL } from 'url';
 export default async function handler(req, res) {
   // 1. Ambil whitelist dari ENV Vercel (contoh: http://localhost:3000,https://domainku.com)
   const rawOrigins = process.env.ALLOWED_ORIGINS || '';
-  const allowedOrigins = rawOrigins
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  // Origin produksi selalu diizinkan; ALLOWED_ORIGINS menambah, bukan mengganti.
+  // (Env yang kosong/tidak memuat domain live membuat preflight tanpa
+  // Access-Control-Allow-Origin sehingga browser memblokir semua API.)
+  const allowedOrigins = [...new Set([
+    'https://dewasila.my.id',
+    'https://www.dewasila.my.id',
+    'https://vinzzyy.my.id',
+    'https://www.vinzzyy.my.id',
+    ...rawOrigins.split(','),
+  ].map((o) => o.trim().replace(/\/$/, '')).filter(Boolean))];
 
   const origin = req.headers.origin;
 
@@ -29,7 +35,10 @@ export default async function handler(req, res) {
   }
 
   // 3. Teruskan request ke file API asli berdasarkan parameter ?endpoint=...
-  const endpoint = req.query.endpoint;
+  // Frontend lama memanggil /api/login.js dan /api/warns.JS; normalisasi
+  // ekstensi dan alias login -> log-in tanpa menghapus endpoint lama mana pun.
+  let endpoint = String(req.query.endpoint || '').replace(/\.js$/i, '');
+  if (endpoint === 'login') endpoint = 'log-in';
   if (!endpoint) {
     return res.status(400).json({ error: 'Endpoint tidak ditemukan' });
   }

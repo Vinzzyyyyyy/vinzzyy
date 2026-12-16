@@ -3,7 +3,10 @@ import fetch from "node-fetch";
 export default async function handler(req, res) {
   const allowedOrigins = [
     "https://project.vinzzyy.my.id",
-    "http://127.0.0.1:5500/"
+    "https://dewasila.my.id",
+    "https://www.dewasila.my.id",
+    "https://vinzzyy.my.id",
+    "http://127.0.0.1:5500"
   ];
   const origin = req.headers.origin;
   if (allowedOrigins.includes(origin)) {
