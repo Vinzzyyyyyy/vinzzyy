@@ -11,7 +11,10 @@
     { "src": "*.svg", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/_gateway.js?endpoint=$1" },
+    { "src": "/api/login(?:\\.js)?", "dest": "/api/log-in.js" },
+    { "src": "/api/robloxinfo/(.*)", "dest": "/api/robloxinfo/[id].js" },
+    { "src": "/api/(.*)\\.(?:js|JS)", "dest": "/api/$1.js" },
+    { "src": "/api/(.*)", "dest": "/api/$1.js" },
 
     { "src": "/", "dest": "/index.html" },
 

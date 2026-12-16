@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { applyCors } from "../lib/cors.js";
 
 let cached = global.mongoose || (global.mongoose = { conn: null, promise: null });
 
@@ -23,11 +24,7 @@ const BlockIP =
   mongoose.models.BlockIP || mongoose.model("BlockIP", BlockIPSchema);
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") return res.status(200).end();
+  if (applyCors(req, res, "GET,POST,DELETE,OPTIONS")) return;
 
   await connectMongo();
 

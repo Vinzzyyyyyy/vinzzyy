@@ -1,23 +1,8 @@
 import fetch from "node-fetch";
+import { applyCors } from "../../lib/cors.js";
 
 export default async function handler(req, res) {
-  const allowedOrigins = [
-    "https://project.vinzzyy.my.id",
-    "https://dewasila.my.id",
-    "https://www.dewasila.my.id",
-    "https://vinzzyy.my.id",
-    "http://127.0.0.1:5500"
-  ];
-  const origin = req.headers.origin;
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-  }
-  res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") return res.status(200).end();
+  if (applyCors(req, res, "GET,OPTIONS")) return;
   if (req.method !== "GET") return res.status(405).json({ error: "Only GET allowed" });
 
   const id = req.url.split("/").pop();

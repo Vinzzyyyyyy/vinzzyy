@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { applyCors } from "../lib/cors.js";
 
 let cached = global.mongoose || (global.mongoose = { conn: null, promise: null });
 
@@ -22,7 +23,7 @@ const BlockIP =
   );
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  if (applyCors(req, res, "GET,OPTIONS")) return;
 
   try {
     const { ip } = req.query;

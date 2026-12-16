@@ -1,12 +1,8 @@
 // api/geo.js
-export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+import { applyCors } from "../lib/cors.js";
 
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
+export default async function handler(req, res) {
+  if (applyCors(req, res, "GET,OPTIONS")) return;
 
   try {
     // Ambil IP dari berbagai header (prioritas cloudflare -> vercel -> x-forwarded-for)

@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { applyCors } from "../lib/cors.js";
 
 // ======================
 // Koneksi MongoDB
@@ -46,13 +47,7 @@ function maskName(name) {
 // API Handler
 // ======================
 export default async function handler(req, res) {
-
-  // CORS
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-
-  if (req.method === "OPTIONS") return res.status(200).end();
+  if (applyCors(req, res, "GET,POST,OPTIONS")) return;
 
   await connectDB();
 

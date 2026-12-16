@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { applyCors } from "../lib/cors.js";
 
 // Cache mongoose
 let cached = global.mongoose;
@@ -36,14 +37,7 @@ const LogSchema = new mongoose.Schema({
 const Log = mongoose.models.Log || mongoose.model("Log", LogSchema);
 
 export default async function handler(req, res) {
-  // CORS headers
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
+  if (applyCors(req, res, "GET,POST,OPTIONS")) return;
 
   try {
     await connectMongo();

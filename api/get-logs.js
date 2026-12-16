@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { applyCors } from "../lib/cors.js";
 
 let cached = global.mongoose;
 if (!cached) {
@@ -31,6 +32,7 @@ const LogSchema = new mongoose.Schema({
 const Log = mongoose.models.Log || mongoose.model("Log", LogSchema);
 
 export default async function handler(req, res) {
+  if (applyCors(req, res, "GET,OPTIONS")) return;
   if (req.method !== "GET") return res.status(405).end();
 
   try {
