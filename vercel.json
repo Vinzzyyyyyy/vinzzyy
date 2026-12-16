@@ -11,14 +11,14 @@
     { "src": "*.svg", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1.js" },
+    { "src": "/api/(.*)", "dest": "/api/_gateway.js?endpoint=$1" },
 
     { "src": "/", "dest": "/index.html" },
 
     { "src": "/(.*)", "dest": "/$1" },
-    
+
     { "handle": "filesystem" },
-    
+
     { "src": "/.*", "status": 404, "dest": "/404.html" }
   ]
 }
